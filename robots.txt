@@ -1,0 +1,17 @@
+# Mesin pencari dan asisten AI boleh membaca seluruh situs ini
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://omtrad.co.id/sitemap.xml

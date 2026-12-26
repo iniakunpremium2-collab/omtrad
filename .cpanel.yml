@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export TUJUAN=$HOME/public_html
+    - /bin/cp -R en fonts foto img video index.html robots.txt sitemap.xml .htaccess $TUJUAN/
