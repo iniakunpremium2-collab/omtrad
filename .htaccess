@@ -1,5 +1,6 @@
 # Website PT Omtrad Perkasa Indonesia
 Options -Indexes
+ErrorDocument 404 /404.html
 AddType video/mp4 .mp4
 AddType image/webp .webp
 AddType font/woff2 .woff2
@@ -15,17 +16,28 @@ RewriteCond %{HTTP_HOST} ^omtrad\.co\.id$ [NC]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://omtrad.co.id%{REQUEST_URI} [L,R=301]
+# /index.html dan /en/index.html menuju alamat bersihnya
+RewriteCond %{THE_REQUEST} \s/(en/)?index\.html[\s?] [NC]
+RewriteRule ^(en/)?index\.html$ https://omtrad.co.id/$1 [L,R=301]
 </IfModule>
 
+# simpanan browser: berkas memakai ?v=, jadi versi baru selalu punya alamat baru
 <IfModule mod_expires.c>
 ExpiresActive On
 ExpiresByType text/html "access plus 0 seconds"
-ExpiresByType image/jpeg "access plus 7 days"
-ExpiresByType image/png "access plus 7 days"
-ExpiresByType image/webp "access plus 7 days"
-ExpiresByType image/svg+xml "access plus 7 days"
-ExpiresByType video/mp4 "access plus 7 days"
-ExpiresByType font/woff2 "access plus 30 days"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType video/mp4 "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
 <IfModule mod_deflate.c>
